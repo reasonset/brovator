@@ -4,39 +4,65 @@ require 'yaml'
 class BrowserChooser
 
   STYLES = {
+    # Firefox Style
     fx: ->(profile, env, bin, arg, conf) {
-      pp env, *bin, "-P", profile, *arg
-      exec(env, *bin, "-P", profile, *arg)
+      if conf["Mozilla"]&.[]("UseProfilePath")
+        profile = File.join(conf[:profile_dir], profile)
+        exec(env, *bin, "--profile", profile, *arg)
+      else
+        exec(env, *bin, "-P", profile, *arg)
+      end
     },
 
+    # Chromium Style
     chr: ->(profile, env, bin, arg, conf) {
-      profile = File.join(conf[:profile_dir], profile)
-      exec(env, *bin, "--user-data-dir=#{profile}", *arg)
+      if conf["Chromium"]&.[]("UseProfileDir")
+        exec(env, *bin, "--profile-directory=#{profile}", *arg)
+      else
+        profile = File.join(conf[:profile_dir], profile)
+        exec(env, *bin, "--user-data-dir=#{profile}", *arg)
+      end
     },
 
+    # Servo Style
     srv: ->(profile, env, bin, arg, conf) {
       profile = File.join(conf[:profile_dir], profile)
       exec(env, *bin, "--config-dir=#{profile}", *arg)
     },
 
+    # Epiphany Style
     epp: ->(profile, env, bin, arg, conf) {
       profile = File.join(conf[:profile_dir], profile)
       exec(env, *bin, "--profile=#{profile}", *arg)
     },
 
+    # Falkon Style
     flk: ->(profile, env, bin, arg, conf) {
       exec(env, *bin, "-p", profile, *arg)
     },
 
+    # My Browse Style (KaiserBarbarossa's)
     myb: ->(profile, env, bin, arg, conf) {
       profile = File.join(conf[:profile_dir], profile)
       exec(env, *bin, "--basedir=#{profile}", *arg)
     },
 
+    # Weaver Style
     wvf: ->(profile, env, bin, arg, conf) {
       profile = "//profile/#{profile}"
       exec(env, *bin, "//target/0", profile, *arg)
     },
+
+    # Ladybird Style
+    ldb: ->(profile, env, bin, arg, conf) {
+      if conf["Ladybird"]&.[]("UseProfileName")
+        exec(env, *bin, "--profile", profile, *arg)
+      else
+        profile = File.join(conf[:profile_dir], profile)
+        pp(env, *bin, "--profile-path", profile, *arg)
+        exec(env, *bin, "--profile-path", profile, *arg)
+      end
+    }
   }
 
   ############ Bind browser name to style proc ############
@@ -78,6 +104,7 @@ class BrowserChooser
     "myb" => {bin: "mybrowse", proc: STYLES[:myb]},
     "wvf" => {bin: "weaver", proc: STYLES[:wvf]},
     "srv" => {bin: "servoshell", proc: STYLES[:srv]},
+    "ldb" => {bin: "ladybird", proc: STYLES[:ldb]},
     "lfx1" => {bin: "firefox", proc: STYLES[:fx]},
     "lfx2" => {bin: "firefox", proc: STYLES[:fx]},
     "lfx3" => {bin: "firefox", proc: STYLES[:fx]},

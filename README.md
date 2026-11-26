@@ -97,6 +97,7 @@ Avilable types are:
 |`myb`|mybrowse|`mybrowse`|`mybrwose`|
 |`wvf`|Weaver (Fossil)|`weaver`|`weaver`|
 |`srv`|Servo|`servoshell`|`servo`|
+|`ldb`|Ladybird|`ladybird`|`ladybird`|
 |`lfx1`|Logical Firefox style for override|`firefox`||
 |`lfx2`|Logical Firefox style for override|`firefox`||
 |`lfx3`|Logical Firefox style for override|`firefox`||
@@ -148,6 +149,46 @@ You can choice `yad`, `kdialog`, `rofi`, `dmenu`, `bemenu` or else.
 `zenity` is used by default.
 
 `dmenu` or `bemenu` refers `menu_monitor` configuration.
+
+#### Firefox style browser settings
+
+Settings for Firefox-style browsers should be specified using `Mozilla` values.
+
+```yaml
+---
+Firefox:
+  UseProfilePath: yes
+```
+
+##### UseProfilePath
+
+If `UseProfilePath` is true, use Profile path (`--profile`) instead of Profile name (`-P`).
+
+This option may cause instance isolation to stop working properly.
+
+Although this option exists in Firefox-style browsers, the default behavior is to specify the profile name; this is because, at the time, specifying the profile directory did not properly isolate instances.
+
+#### Chromium style browser settings
+
+Settings for Chromium-style browsers should be specified using `Chromium` values.
+
+##### UseProfileDir
+
+If `UseProfileDir` is true, use Profile name (`--profile-dir`) instead of Data directory (`--user-data-dir`).
+
+This option reduces profile separation.
+
+If you want to use this in conjunction with `user-data-dir`, you can do so by specifying the `--user-data-dir=` option in `opts`.
+
+#### Ladybird style browser settings
+
+Settings for Chromium-style browsers should be specified using `Ladybird` values.
+
+##### UseProfileName
+
+If `UseProfileName` is true, use Profile name (`--profile`) instead of Profile directory (`--profile-path`).
+
+If you want to use this in conjunction with profile directory, you can do so by specifying the `--profile-path` option in `opts`.
 
 ## Important changes
 
