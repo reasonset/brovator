@@ -154,13 +154,13 @@ You can choice `yad`, `kdialog`, `rofi`, `dmenu`, `bemenu` or else.
 
 Settings for Firefox-style browsers should be specified using `Mozilla` values.
 
+##### UseProfilePath
+
 ```yaml
 ---
-Firefox:
-  UseProfilePath: yes
+Mozilla:
+  UseProfilePath: yes|no (no default)
 ```
-
-##### UseProfilePath
 
 If `UseProfilePath` is true, use Profile path (`--profile`) instead of Profile name (`-P`).
 
@@ -168,11 +168,29 @@ This option may cause instance isolation to stop working properly.
 
 Although this option exists in Firefox-style browsers, the default behavior is to specify the profile name; this is because, at the time, specifying the profile directory did not properly isolate instances.
 
+## NewInstance
+
+```yaml
+---
+Mozilla:
+  NewInstance: always|auto|never (auto default)
+```
+Controls whether the `--new-instance` command-line option is included when launching Firefox-based web browsers.
+
+`always` includes it every time, and `never` never includes it.
+When set to `auto` (default), it is included if UseProfilePath is true, and not included if it is false.
+
 #### Chromium style browser settings
 
 Settings for Chromium-style browsers should be specified using `Chromium` values.
 
 ##### UseProfileDir
+
+```yaml
+---
+Chromium:
+  UseProfileDir: yes|no (no default)
+```
 
 If `UseProfileDir` is true, use Profile name (`--profile-dir`) instead of Data directory (`--user-data-dir`).
 
@@ -185,6 +203,12 @@ If you want to use this in conjunction with `user-data-dir`, you can do so by sp
 Settings for Chromium-style browsers should be specified using `Ladybird` values.
 
 ##### UseProfileName
+
+```yaml
+---
+Ladybird:
+  UseProfileName: yes|no (no default)
+```
 
 If `UseProfileName` is true, use Profile name (`--profile`) instead of Profile directory (`--profile-path`).
 

@@ -6,12 +6,21 @@ class BrowserChooser
   STYLES = {
     # Firefox Style
     fx: ->(profile, env, bin, arg, conf) {
+      sarg = []
+      enable_new_instance = ->() { sarg.push("--new-instance") }
       if conf["Mozilla"]&.[]("UseProfilePath")
         profile = File.join(conf[:profile_dir], profile)
-        exec(env, *bin, "--profile", profile, *arg)
+        sarg += ["--profile", profile]
+        if conf["Mozilla"]&.[]("NewInstance") != "never"
+          enable_new_instance.()
+        end
       else
-        exec(env, *bin, "-P", profile, *arg)
+        sarg += ["-P", profile]
+        if conf["Mozilla"]&.[]("NewInstance") == "always"
+          enable_new_instance.()
+        end
       end
+      exec(env, *bin, *sarg, *arg)
     },
 
     # Chromium Style
